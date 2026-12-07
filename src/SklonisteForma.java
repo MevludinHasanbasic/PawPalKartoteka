@@ -1,6 +1,10 @@
 import javax.swing.*;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.List;
 
 public class SklonisteForma {
@@ -62,19 +66,51 @@ public class SklonisteForma {
 
     //povezuje klikove sa odredenim metodama
     private void poveziDogadaje(){
-        btnDodaj.addActionListener(e -> dodajPsa());
-        BtnAzuriraj.addActionListener(e -> azurirajPsa());
-        btnObrisi.addActionListener(e -> obrisiPsa());
-        btnUdomi.addActionListener(e -> udomiPsa());
-        btnOcisti.addActionListener(e -> ocistiPolja());
-        btnExport.addActionListener(e -> exportIzvjestaja());
-
+            btnDodaj.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    dodajPsa();
+                }
+            });
+            BtnAzuriraj.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    azurirajPsa();
+                }
+            });
+            btnObrisi.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    obrisiPsa();
+                }
+            });
+            btnUdomi.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    udomiPsa();
+                }
+            });
+            btnOcisti.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    ocistiPolja();
+                }
+            });
+            btnExport.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    exportIzvjestaja();
+                }
+            });
         //klikanjem na psa u tabeli ispisuju se podaci u gornja polja
-        table1.getSelectionModel().addListSelectionListener(e -> {
-            if(!e.getValueIsAdjusting() && table1.getSelectedRow() != -1){
-                popuniFormuIzTabele();
-            }
-        });
+                table1.getSelectionModel().addListSelectionListener(new ListSelectionListener() {
+                @Override
+                public void valueChanged(ListSelectionEvent e) {
+                    if (!e.getValueIsAdjusting()) {
+                        popuniFormuIzTabele();
+                    }
+                }
+            });
     }
 
     //povlaci sve pse iz baze i puni tabele
@@ -128,7 +164,7 @@ public class SklonisteForma {
                     dob,
                     pasmina,
                     (String) cmbStatus.getSelectedItem(),
-                    (String) cmbStatus.getSelectedItem()
+                    (String) cmbVelicina.getSelectedItem()
             );
 
             pasDAO.dodajPsa(noviPas);
@@ -144,7 +180,7 @@ public class SklonisteForma {
 
     private void azurirajPsa(){
         int red = table1.getSelectedRow();
-        if(red == 1){
+        if(red == -1){
             JOptionPane.showMessageDialog(glavniPanel, "Prvo kliknite na psa u tabeli kojeg želite izmjeniti","Greška",JOptionPane.WARNING_MESSAGE);
             return;
         }
@@ -176,7 +212,7 @@ public class SklonisteForma {
         Pas odabrani = trenutnaListaPasa.get(red);
         int potvrda = JOptionPane.showConfirmDialog(glavniPanel,"Sigurno zelite obrisati psa: " + odabrani.getIme() + "?", "Potvrda brisanja",JOptionPane.YES_NO_OPTION);
 
-        if (potvrda == JOptionPane.YES_NO_OPTION) {
+        if (potvrda == JOptionPane.YES_OPTION) {
             pasDAO.obrisiPsa(odabrani.getId());
             osvjeziTablelu();
             ocistiPolja();
@@ -185,7 +221,7 @@ public class SklonisteForma {
 
     private void udomiPsa() {
         int red = table1.getSelectedRow();
-        if (red == 1) {
+        if (red == -1) {
             JOptionPane.showMessageDialog(glavniPanel, "Prvo odaberite psa iz tabele!", "Greška", JOptionPane.WARNING_MESSAGE);
             return;
         }

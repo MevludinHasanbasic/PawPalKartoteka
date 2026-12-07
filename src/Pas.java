@@ -38,10 +38,27 @@ public class Pas {
     this.pasmina = pasmina;
     this.status = status;
     this.velicina = velicina;
-    this.udomiteljIme = udomiteljIme != null ? udomiteljIme : "";
-    this.udomiteljLicnaKarta = udomiteljLicnaKarta != null ? udomiteljLicnaKarta : "";
-    this.udomiteljTelefon = udomiteljTelefon != null ? udomiteljTelefon : "";
-    this.datumUdomljenja = datumUdomljenja != null ? datumUdomljenja : "";
+
+    if(udomiteljIme != null) {
+        this.udomiteljIme = udomiteljIme;
+    } else {
+        this.udomiteljIme = "";
+    }
+    if (udomiteljLicnaKarta != null) {
+        this.udomiteljLicnaKarta = udomiteljLicnaKarta;
+    } else {
+        this.udomiteljLicnaKarta = "";
+    }
+    if (udomiteljTelefon != null) {
+        this.udomiteljTelefon = udomiteljTelefon;
+    } else {
+        this.udomiteljTelefon = "";
+    }
+    if (datumUdomljenja != null) {
+        this.datumUdomljenja = datumUdomljenja;
+    } else {
+        this.datumUdomljenja = "";
+    }
     }
     //getteri i setteri
     public ObjectId getId() {return id;}
@@ -66,7 +83,7 @@ public class Pas {
     public void setUdomiteljIme(String udomiteljIme) {this.udomiteljIme = udomiteljIme;}
 
     public String getUdomiteljLicnaKarta() {return udomiteljLicnaKarta;}
-    public void setUdomiteljLicnaKarta(String udomiteljLicnaKarta) {this.datumUdomljenja = udomiteljLicnaKarta;}
+    public void setUdomiteljLicnaKarta(String udomiteljLicnaKarta) {this.udomiteljLicnaKarta = udomiteljLicnaKarta;}
 
     public String getDatumUdomljenja() {return datumUdomljenja;}
     public void setDatumUdomljenja() {this.datumUdomljenja = datumUdomljenja;}

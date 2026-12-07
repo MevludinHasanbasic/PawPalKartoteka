@@ -13,15 +13,18 @@ public class Main {
         } catch (Exception e) {
         }
 
-        SwingUtilities.invokeLater(() -> {
-            JFrame prozor = new JFrame("PawPal Kartoteka - Sklonište za pse");
-            SklonisteForma forma = new SklonisteForma();
+        SwingUtilities.invokeLater(new Runnable() {
+            @Override
+            public void run() {
+                JFrame prozor = new JFrame("PawPal Kartoteka - Sklonište za pse");
+                SklonisteForma forma = new SklonisteForma();
 
-            prozor.setContentPane(forma.getGlavniPanel());
-            prozor.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-            prozor.setSize(900, 550);
-            prozor.setLocationRelativeTo(null);
-            prozor.setVisible(true);
+                prozor.setContentPane(forma.getGlavniPanel());
+                prozor.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+                prozor.setSize(900, 550);
+                prozor.setLocationRelativeTo(null);
+                prozor.setVisible(true);
+            }
         });
     }
 }
