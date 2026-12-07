@@ -110,7 +110,7 @@
               <text value="Dodaj psa"/>
             </properties>
           </component>
-          <component id="e31fb" class="javax.swing.JButton" binding="BtnAzuriraj" custom-create="true">
+          <component id="e31fb" class="javax.swing.JButton" binding="BtnAzuriraj">
             <constraints/>
             <properties>
               <text value="Azuriraj"/>

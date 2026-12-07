@@ -82,4 +82,16 @@ public class PasDAO {
                 )
         );
     }
+    public void azurirajPsa(Pas pas) {
+        kolekcija.updateOne(
+                Filters.eq("_id", pas.getId()),
+                Updates.combine(
+                        Updates.set("ime", pas.getIme()),
+                        Updates.set("dob", pas.getDob()),
+                        Updates.set("pasmina",pas.getPasmina()),
+                        Updates.set("status",pas.getStatus()),
+                        Updates.set("velicina", pas.getVelicina())
+                )
+        );
+    }
 }

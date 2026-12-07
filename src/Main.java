@@ -1,12 +1,16 @@
-import com.mongodb.client.MongoDatabase;
+import javax.swing.*;
 
 public class Main {
     public static void main(String[] args) {
-        PasDAO dao = new PasDAO();
-        dao.inicijalizujPocetnePodatke();
+        SwingUtilities.invokeLater(() -> {
+            JFrame prozor = new JFrame("PawPal Kartoteka - Sklonište za pse");
+            SklonisteForma forma = new SklonisteForma();
 
-        for (Pas p : dao.dohvatiSvePse()) {
-            System.out.println(p.getIme() + " | " + p.getDob() + " god. |" + p.getPasmina() + " | " + p.getStatus() + " | " + p.getVelicina());
-        }
+            prozor.setContentPane(forma.getGlavniPanel());
+            prozor.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            prozor.setSize(900, 550);
+            prozor.setLocationRelativeTo(null);
+            prozor.setVisible(true);
+        });
     }
 }

@@ -72,7 +72,7 @@ public class Pas {
     public void setDatumUdomljenja() {this.datumUdomljenja = datumUdomljenja;}
 
     //metoda spaja sve podatke o udomitelju
-    public String getInfoUdomljena() {
+    public String getInfoUdomljenja() {
         if (udomiteljIme == null || udomiteljIme.isEmpty()){
             return "-";
         }
