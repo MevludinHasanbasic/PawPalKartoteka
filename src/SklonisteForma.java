@@ -16,6 +16,7 @@ public class SklonisteForma {
     private JButton btnObrisi;
     private JButton BtnAzuriraj;
     private JButton btnDodaj;
+    private JButton btnExport;
 
     private final PasDAO pasDAO;
     private List<Pas> trenutnaListaPasa;
@@ -66,6 +67,7 @@ public class SklonisteForma {
         btnObrisi.addActionListener(e -> obrisiPsa());
         btnUdomi.addActionListener(e -> udomiPsa());
         btnOcisti.addActionListener(e -> ocistiPolja());
+        btnExport.addActionListener(e -> exportIzvjestaja());
 
         //klikanjem na psa u tabeli ispisuju se podaci u gornja polja
         table1.getSelectionModel().addListSelectionListener(e -> {
@@ -231,5 +233,10 @@ public class SklonisteForma {
         cmbStatus.setSelectedIndex(0);
         cmbVelicina.setSelectedIndex(0);
         table1.clearSelection();
+    }
+
+    private void exportIzvjestaja() {
+        FajlServis.izveziIzvjestaj(trenutnaListaPasa);
+        JOptionPane.showMessageDialog(glavniPanel, "Izvještaj je sačuvan u izvjestaj_sklonista.txt!");
     }
 }

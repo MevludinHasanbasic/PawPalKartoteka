@@ -40,6 +40,7 @@ public class PasDAO {
         .append("udomiteljTelefon", "")
         .append("datumUdomljenja", "");
     kolekcija.insertOne(doc);
+    FajlServis.zapisiLog("Upis: Dodan pas " + pas.getIme() + " (" + pas.getPasmina() + ")");
     }
 
     //čitanje
@@ -66,6 +67,7 @@ public class PasDAO {
     //brisanje
     public void obrisiPsa(ObjectId id) {
         kolekcija.deleteOne(Filters.eq("_id", id));
+        FajlServis.zapisiLog("Brisanje: Obrisan pas sa ID-jem " + id);
     }
 
     //udomljavanje, mijenja status
@@ -81,6 +83,7 @@ public class PasDAO {
                         Updates.set("datumUdomljenja", danasnjiDatum)
                 )
         );
+        FajlServis.zapisiLog("Udomljavanje: Udomljen pas (ID: " + id + "), udomitelj: " + udomiteljIme);
     }
     public void azurirajPsa(Pas pas) {
         kolekcija.updateOne(
@@ -93,5 +96,6 @@ public class PasDAO {
                         Updates.set("velicina", pas.getVelicina())
                 )
         );
+        FajlServis.zapisiLog("Ažuriranje: Izmijenjen pas " + pas.getIme() + " (Status: " + pas.getStatus() + ")");
     }
 }
