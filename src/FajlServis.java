@@ -1,9 +1,9 @@
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
-import java.util.zip.DataFormatException;
 
 public class FajlServis {
     private static final DateTimeFormatter FORMAT_VREMENA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
